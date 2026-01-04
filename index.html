@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لبریز کی اردو کہانیاں - دلچسپ کہانیوں کا ذخیرہ</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Alvi Nastaleeq', serif;
+            direction: rtl;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .urdu-text {
+            font-size: 1.25em;
+            line-height: 2.3;
+            text-align: justify;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Alvi Nastaleeq', serif;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(26, 82, 118, 0.85), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        /* Story Cards */
+        .story-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 35px;
+            background: white;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .story-img {
+            height: 280px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        /* Story Content */
+        .story-content {
+            font-size: 1.15rem;
+            line-height: 2.4;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.8rem;
+        }
+        
+        /* Author Section */
+        .author-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border-right: 6px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        /* Submit Story Form */
+        .submit-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section { padding: 80px 0; }
+            .urdu-text { font-size: 1.1em; }
+            .navbar-brand { font-size: 1.6rem; }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        /* Custom Button */
+        .btn-custom {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-book-open"></i> لبریز کہانیاں
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home"><i class="fas fa-home"></i> ہوم</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#stories"><i class="fas fa-book"></i> کہانیاں</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#submit"><i class="fas fa-pen-fancy"></i> کہانی بھیجیں</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#admin"><i class="fas fa-user-shield"></i> ایڈمن</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i class="fas fa-envelope"></i> رابطہ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="display-4 mb-4">📚 لبریز کی اردو کہانیاں</h1>
+            <p class="lead mb-4" style="font-size: 1.3rem;">دلچسپ، پراسرار، رومانوی اور تاریخی کہانیوں کا بہترین ذخیرہ</p>
+            <div class="mt-4">
+                <a href="#stories" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-book-reader"></i> کہانیاں پڑھیں
+                </a>
+                <a href="#submit" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-pen-alt"></i> اپنی کہانی بھیجیں
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Author Introduction -->
+        <section class="author-section fade-in">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <div style="width: 150px; height: 150px; background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+                              border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <h2 class="text-primary">👨‍💻 مصنف: لبریز راجہ</h2>
+                    <p class="urdu-text">
+                        میں لبریز راجہ، اردو ادب کا ایک شوقین مصنف ہوں۔ 5 سال سے اردو میں کہانیاں لکھ رہا ہوں۔ 
+                        میری کہانیوں میں پراسرار واقعات، تاریخی قصے، اور جدید دور کے مسائل شامل ہیں۔ 
+                        میری کوشش ہوتی ہے کہ قاری کو کہانی کے ساتھ سفر کرایا جائے۔
+                    </p>
+                    <div class="mt-3">
+                        <strong><i class="fas fa-envelope"></i> ای میل:</strong> labraizraja4@gmail.com<br>
+                        <strong><i class="fas fa-map-marker-alt"></i> مقام:</strong> پاکستان
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Stories -->
+        <section id="stories" class="mb-5">
+            <h2 class="mb-4 border-bottom pb-3" style="border-color: var(--primary) !important;">
+                <i class="fas fa-star text-warning"></i> منتخب کہانیاں
+            </h2>
+            
+            <!-- Story 1: پراسرار ٹائم مشین -->
+            <div class="row story-card fade-in">
+                <div class="col-md-4 p-0">
+                    <img src="https://images.unsplash.com/photo-1534796636918-6a8c0be14515?auto=format&fit=crop&w=600&q=80" 
+                         class="story-img" alt="ٹائم مشین">
+                </div>
+                <div class="col-md-8 p-4">
+                    <h3 class="text-primary">🕰️ پراسرار ٹائم مشین</h3>
+                    <div class="urdu-text story-content">
+                        <p>پروفیسر احمد نے اپنی لیبارٹری میں بیس سال کی محنت کے بعد ایک ٹائم مشین ایجاد کر لی تھی۔ وہ پہلا شخص تھا جو ماضی میں سفر کر سکتا تھا۔ ایک رات اس نے فیصلہ کیا کہ وہ 1857 میں جائے گا جب انگریزوں نے دہلی پر قبضہ کیا تھا۔</p>
+                        <p>ٹائم مشین نے اسے پرانی دہلی کے ایک بازار میں پہنچا دیا۔ وہاں اس نے دیکھا کہ لوگ خوفزدہ ہیں اور ہر طرف شور ہے۔ اچانک اس نے ایک بوڑھے شخص کو دیکھا جو ایک صندوق لے کر بھاگ رہا تھا۔ بوڑھے شخص نے اسے دیکھا اور کہا، "تم مستقبل سے آئے ہو، میں جانتا ہوں۔"</p>
+                        <p>پروفیسر حیران رہ گیا۔ بوڑھے شخص نے بتایا، "میں بھی ٹائم ٹریولر ہوں۔ میں 2150 سے آیا ہوں۔ ہمیں تاریخ بچانی ہے۔"</p>
+                        <p>وہ دونوں مل کر ایسی مہم شروع کرتے ہیں جس کا انھیں اندازہ بھی نہیں تھا...</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div>
+                            <span class="badge bg-primary me-2">سائنس فکشن</span>
+                            <span class="badge bg-danger">پراسرار</span>
+                            <span class="badge bg-success">تاریخی</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-custom me-2" onclick="readFullStory('time-machine')">
+                                <i class="fas fa-book-reader"></i> مکمل پڑھیں
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="likeStory('time-machine')">
+                                <i class="far fa-heart"></i> <span id="likes-time-machine">423</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-muted">
+                        <small><i class="far fa-calendar"></i> شائع شدہ: 4 جنوری 2025</small>
+                        <small class="ms-3"><i class="far fa-clock"></i> پڑھنے کا وقت: 15 منٹ</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Story 2: گمشدہ شہر -->
+            <div class="row story-card fade-in">
+                <div class="col-md-4 p-0">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" 
+                         class="story-img" alt="گمشدہ شہر">
+                </div>
+                <div class="col-md-8 p-4">
+                    <h3 class="text-primary">🏰 گمشدہ شہر "ایرانیس"</h3>
+                    <div class="urdu-text story-content">
+                        <p>ماہر آثار قدیمہ ڈاکٹر سارہ نے صحرائے تھر میں ایک پرانی دستاویز دریافت کی جس میں ایک گمشدہ شہر "ایرانیس" کا تذکرہ تھا۔ یہ شہر ایک ایسی تہذیب کا مرکز تھا جس کے بارے میں تاریخ میں کہیں ذکر نہیں ملتا۔</p>
+                        <p>سارہ نے اپنے دوست علی کے ساتھ مہم شروع کی۔ راستے میں انہیں پرانی علامتوں والے پتھر ملے جو انہیں ایک غار تک لے گئے۔ غار کے اندر وہ اسی تہذیب کی تحریریں ملیں جو کسی نامعلوم زبان میں تھیں۔</p>
+                        <p>ایک رات جب وہ کیمپ لگا رہے تھے، انہوں نے دیکھا کہ دور سے عجیب روشنی آ رہی ہے۔ وہ روشنی کی طرف گئے تو انہوں نے دیکھا کہ وہاں ایک پرانا شہر ہے جو رات کے وقت روشن ہو جاتا ہے۔ شہر میں عمارتیں ایسی تھیں جو جدید سائنس سے بھی زیادہ ترقی یافتہ تھیں۔</p>
+                        <p>لیکن وہ شہر صرف رات کو نظر آتا تھا۔ دن ہوتے ہی غائب ہو جاتا۔ سارہ اور علی کو احساس ہوا کہ یہ شہر متوازی کائنات میں موجود ہے...</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div>
+                            <span class="badge bg-primary me-2">ایڈونچر</span>
+                            <span class="badge bg-danger">پراسرار</span>
+                            <span class="badge bg-dark">سائنسی</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-custom me-2" onclick="readFullStory('lost-city')">
+                                <i class="fas fa-book-reader"></i> مکمل پڑھیں
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="likeStory('lost-city')">
+                                <i class="far fa-heart"></i> <span id="likes-lost-city">387</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-muted">
+                        <small><i class="far fa-calendar"></i> شائع شدہ: 2 جنوری 2025</small>
+                        <small class="ms-3"><i class="far fa-clock"></i> پڑھنے کا وقت: 20 منٹ</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Story 3: ذہنوں کا جنگ -->
+            <div class="row story-card fade-in">
+                <div class="col-md-4 p-0">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" 
+                         class="story-img" alt="ذہنوں کا جنگ">
+                </div>
+                <div class="col-md-8 p-4">
+                    <h3 class="text-primary">🧠 ذہنوں کا جنگ - ایک نفسیاتی تھرلر</h3>
+                    <div class="urdu-text story-content">
+                        <p>ڈاکٹر علی ایک ماہر نفسیات تھے جنہوں نے ایک نیا طریقہ ایجاد کیا تھا جس سے وہ لوگوں کے خوابوں میں داخل ہو سکتے تھے۔ انہوں نے ایک مریض کا علاج شروع کیا جو ہر رات ایک ہی خواب دیکھتا تھا۔</p>
+                        <p>جب ڈاکٹر علی مریض کے خواب میں داخل ہوئے تو انہوں نے دیکھا کہ وہ ایک پراسرار عمارت میں ہیں جہاں ہر دروازہ ایک مختلف خیال کی نمائندگی کرتا ہے۔ انہوں نے دیکھا کہ مریض کے ذہن میں ایک اور شخص موجود ہے جو اس پر قابض ہونے کی کوشش کر رہا ہے۔</p>
+                        <p>ڈاکٹر علی کو پتہ چلا کہ یہ کوئی عام نفسیاتی مرض نہیں بلکہ ایک نئی قسم کا سائبر حملہ ہے جس میں ہیکرز لوگوں کے ذہنوں میں داخل ہو کر انہیں کنٹرول کرتے ہیں۔</p>
+                        <p>اب ڈاکٹر علی کو نہ صرف اپنے مریض کو بچانا ہے بلکہ پوری انسانیت کو ایک ایسے خطرے سے بچانا ہے جس کا سامنا پہلے کبھی نہیں ہوا...</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div>
+                            <span class="badge bg-primary me-2">تھرلر</span>
+                            <span class="badge bg-danger">نفسیاتی</span>
+                            <span class="badge bg-info">سائبر</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-custom me-2" onclick="readFullStory('mind-war')">
+                                <i class="fas fa-book-reader"></i> مکمل پڑھیں
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="likeStory('mind-war')">
+                                <i class="far fa-heart"></i> <span id="likes-mind-war">512</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-muted">
+                        <small><i class="far fa-calendar"></i> شائع شدہ: 30 دسمبر 2024</small>
+                        <small class="ms-3"><i class="far fa-clock"></i> پڑھنے کا وقت: 25 منٹ</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-5">
+                <button class="btn btn-primary btn-lg px-5" onclick="loadMoreStories()">
+                    <i class="fas fa-sync-alt"></i> مزید کہانیاں لوڈ کریں
+                </button>
+            </div>
+        </section>
+        
+        <!-- Submit Story Section -->
+        <section id="submit" class="submit-form fade-in">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-paper-plane text-success"></i> اپنی کہانی شائع کروائیں
+            </h2>
+            <p class="text-center mb-4 urdu-text">
+                کیا آپ کے پاس کوئی دلچسپ کہانی ہے؟ ہمیں بھیجیں! ہم آپ کی کہانی کو اپنی ویب سائٹ پر شائع کریں گے۔
+            </p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">آپ کا نام *</label>
+                        <input type="text" class="form-control" id="authorName" placeholder="مکمل نام">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ای میل *</label>
+                        <input type="email" class="form-control" id="authorEmail" placeholder="example@gmail.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">فون نمبر</label>
+                        <input type="tel" class="form-control" id="authorPhone" placeholder="0300-1234567">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">کہانی کا عنوان *</label>
+                        <input type="text" class="form-control" id="storyTitle" placeholder="دلچسپ عنوان">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">زمرہ *</label>
+                        <select class="form-select" id="storyCategory">
+                            <option value="">منتخب کریں</option>
+                            <option value="پراسرار">پراسرار</option>
+                            <option value="سائنس فکشن">سائنس فکشن</option>
+                            <option value="تاریخی">تاریخی</option>
+                            <option value="رومانوی">رومانوی</option>
+                            <option value="تھرلر">تھرلر</option>
+                            <option value="مزاحیہ">مزاحیہ</option>
+                            <option value="اخلاقی">اخلاقی</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">تخلیقی انداز (اختیاری)</label>
+                        <input type="text" class="form-control" id="writingStyle" placeholder="مثال: ڈراؤنا، رومانٹک، تاریخی">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">اپنی کہانی *</label>
+                <textarea class="form-control" id="storyContent" rows="8" 
+                          placeholder="اپنی مکمل کہانی یہاں لکھیں (کم از کم 500 الفاظ)..."></textarea>
+                <div class="form-text">کہانی کم از کم 500 الفاظ کی ہونی چاہیے۔</div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">نوٹ (اختیاری)</label>
+                <textarea class="form-control" id="authorNote" rows="3" 
+                          placeholder="کوئی خاص ہدایت یا نوٹ..."></textarea>
+            </div>
+            
+            <div class="text-center">
+                <button class="btn btn-success btn-lg px-5" onclick="submitStory()">
+            
+            <!-- Save this as admin.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - لبریز کہانیاں</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .admin-box { background: #2c3e50; color: white; padding: 20px; margin: 10px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <div class="admin-box">
+        <h3>Story Approval System</h3>
+        <p>Email for submissions: labraizraja4@gmail.com</p>
+        <p>Process:</p>
+        <ol>
+            <li>Receive story via email</li>
+            <li>Review and edit if needed</li>
+            <li>Add to website code</li>
+            <li>Publish with author credit</li>
+        </ol>
+    </div>
+</body>
+</html>
+Subject: نیا کہانی جمع کرائی - [Author Name]
+
+مصنف: [Author Name]
+ای میل: [Author Email]
+عنوان: [Story Title]
+زمرہ: [Category]
+
+کہانی:
+[Story Content]
+
+نوٹ: [Any notes]
+
+---
+آپ اس کہانی کو ویب سائٹ پر شائع کر سکتے ہیں۔
+/* Additional custom styles */
+.read-more-btn {
+    transition: all 0.3s ease;
+}
+.read-more-btn:hover {
+    transform: scale(1.05);
+}
+
+.story-rating {
+    color: #f39c12;
+}
+// Story liking functionality
+function likeStory(storyId) {
+    let likeElement = document.getElementById(`likes-${storyId}`);
+    let currentLikes = parseInt(likeElement.textContent);
+    likeElement.textContent = currentLikes + 1;
+    
+    // Change heart icon to filled
+    let heartIcon = likeElement.previousElementSibling;
+    heartIcon.className = 'fas fa-heart';
+    
+    alert('شکریہ! آپ نے اس کہانی کو پسند کیا۔');
+}
+
+// Read full story
+function readFullStory(storyId) {
+    alert(`مکمل کہانی "${storyId}" ابھی جلد ہی شامل کی جائے گی!`);
+}
+
+// Submit story
+function submitStory() {
+    let title = document.getElementById('storyTitle').value;
+    if(title.length < 5) {
+        alert('براہ کرم کہانی کا مناسب عنوان لکھیں');
+        return;
+    }
+    alert('آپ کی کہانی جمع کر دی گئی ہے! ہم جلد ہی رابطہ کریں گے۔');
+}
+
+// Load more stories
+function loadMoreStories() {
+    alert('مزید کہانیاں جلد ہی شامل کی جائیں گی!');
+}
